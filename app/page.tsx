@@ -205,7 +205,7 @@ export default function Home() {
         <div className="grid lg:grid-cols-[440px_280px] gap-x-10 items-start max-w-[440px] lg:max-w-none">
           <div className="flex items-start justify-between">
             <div className="flex flex-col gap-5">
-              <span className="size-8 bg-accent rounded-[2px]" aria-hidden />
+              <span className="size-8 bg-accent rounded-[2px] animate-roll-in" aria-hidden />
               <h1 className="text-2xl tracking-tight">
                 <span className="font-light">the</span> Nathan li
               </h1>
