@@ -16,13 +16,13 @@ const nextConfig: NextConfig = {
     root: __dirname,
   },
   images: {
-    // AVIF first for browsers that support it (~30% smaller than WebP for
-    // these photos), WebP as the fallback. Both variants cache immutably.
-    formats: ["image/avif", "image/webp"],
-    // Photos render at ≤440 CSS px, so the 2x variants browsers fetch are
-    // downscaled on screen and q=60 is visually identical to q=75 there.
-    // 75 stays allowed so cached HTML with q=75 URLs keeps resolving.
-    qualities: [60, 75],
+    // Photos are pre-rendered at build time (scripts/optimize-images.mjs,
+    // served by components/photo.tsx), not by the runtime optimizer. These
+    // are the only widths Next will put in a srcset, so they are the only
+    // ones the script renders: panels show at 240–280 CSS px and experience
+    // photos at 420–440, at 1x to 3x. Keep the two lists in step.
+    imageSizes: [256, 384],
+    deviceSizes: [640, 828, 1080, 1320],
   },
   async headers() {
     return [
@@ -30,7 +30,7 @@ const nextConfig: NextConfig = {
         // Without this the host serves /public files with max-age=5, so the
         // CDN re-fetches the videos from origin for nearly every viewer.
         // Immutable is a promise: replacing a clip means renaming the file.
-        source: "/:path(.*\\.mp4)",
+        source: "/:path(.*\\.mp4|_img/.*)",
         headers: [
           {
             key: "Cache-Control",

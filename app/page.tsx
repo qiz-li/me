@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { ExperienceList } from "@/components/experience-list";
 import { PanelVideo } from "@/components/panel-video";
 import {
@@ -10,6 +9,7 @@ import {
   UnderlineBars,
 } from "@/components/scramble-link";
 import { Controls } from "@/components/controls";
+import { Photo } from "@/components/photo";
 import { prefetchVideos, useIdle } from "@/lib/prefetch";
 import { playHover } from "@/lib/sound";
 import { TOTAL, joinVisitor, peekVisitor } from "@/lib/visitor";
@@ -82,11 +82,10 @@ function PanelMedia({ panel }: { panel: PanelContent }) {
   const portrait = panel.image.height > panel.image.width;
 
   return (
-    <Image
+    <Photo
       src={panel.image}
       alt={panel.alt}
       placeholder="blur"
-      quality={60}
       sizes={portrait ? "240px" : "280px"}
       className={portrait ? PORTRAIT_PANEL : LANDSCAPE_PANEL}
     />
@@ -97,7 +96,7 @@ function PanelMedia({ panel }: { panel: PanelContent }) {
 // round-trip at the moment of the reveal — the image pops in a beat after
 // the scramble. Fetching every panel's media once the page goes idle means
 // the reveal reads from cache instead. Hidden copies request the exact
-// same optimized URLs as PanelMedia (same sizes attribute), and eager
+// same renditions as PanelMedia (same sizes attribute and <picture>), and eager
 // loading is what makes a display:none image fetch at all.
 function PrefetchPanelMedia() {
   const idle = useIdle();
@@ -119,14 +118,12 @@ function PrefetchPanelMedia() {
           // eslint-disable-next-line @next/next/no-img-element
           <img key={key} src={panel.poster.src} alt="" />
         ) : (
-          <Image
+          <Photo
             key={key}
             src={panel.image}
             alt=""
             loading="eager"
             fetchPriority="low"
-            // Must match the visible panel's quality or this warms the wrong URL.
-            quality={60}
             sizes={panel.image.height > panel.image.width ? "240px" : "280px"}
           />
         ),

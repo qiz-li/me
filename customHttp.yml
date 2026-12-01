@@ -8,6 +8,12 @@ customHeaders:
     headers:
       - key: Cache-Control
         value: public, max-age=31536000, immutable
+  # Pre-rendered photos (scripts/optimize-images.mjs); the content hash is in
+  # the file name, so a changed photo gets a new URL.
+  - pattern: "/_img/**"
+    headers:
+      - key: Cache-Control
+        value: public, max-age=31536000, immutable
   # Social-preview image; replaced in place if redesigned, so only a day.
   - pattern: "/og.png"
     headers:

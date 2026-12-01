@@ -1,7 +1,8 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
+import { Photo } from "@/components/photo";
 
 import { PanelVideo, type VideoMedia } from "@/components/panel-video";
 import { prefetchVideos, useIdle } from "@/lib/prefetch";
@@ -180,7 +181,7 @@ const experiences: Experience[] = [
 ];
 
 // These photos are the page's body content, so none of them load lazily:
-// the first (likely LCP) is preloaded from the head, and the rest fetch
+// the first (likely LCP) fetches at high priority, and the rest fetch
 // eagerly at low priority — the browser gets them right after the critical
 // assets instead of waiting for the viewport to reach each one, which is
 // what made them pop in on scroll.
@@ -200,14 +201,13 @@ function ExperienceMedia({
   }
 
   return (
-    <Image
+    <Photo
       src={media}
       alt={alt}
       placeholder="blur"
-      quality={60}
       sizes="(min-width: 1024px) 420px, 440px"
-      preload={preload}
-      {...(preload ? {} : { loading: "eager", fetchPriority: "low" })}
+      loading="eager"
+      fetchPriority={preload ? "high" : "low"}
       className={className}
     />
   );
@@ -216,8 +216,8 @@ function ExperienceMedia({
 // Reveal media only mounts when its word is hovered, which used to make the
 // swap wait on the network right under the cursor. Once the page goes idle,
 // fetch every description's stills and clips into cache — hidden copies
-// request the exact optimized URLs ExperienceMedia will ask for (same sizes
-// attribute), so any reveal paints instantly.
+// request the exact renditions ExperienceMedia will ask for (same sizes
+// attribute and <picture>), so any reveal paints instantly.
 function PrefetchDescriptionMedia() {
   const idle = useIdle();
 
@@ -248,14 +248,12 @@ function PrefetchDescriptionMedia() {
             // eslint-disable-next-line @next/next/no-img-element
             <img key={`${exp.company}-${i}`} src={media.poster.src} alt="" />
           ) : (
-            <Image
+            <Photo
               key={`${exp.company}-${i}`}
               src={media}
               alt=""
               loading="eager"
               fetchPriority="low"
-              // Must match the visible media's quality or this warms the wrong URL.
-              quality={60}
               sizes="(min-width: 1024px) 420px, 440px"
             />
           );
