@@ -12,6 +12,7 @@ import {
 import { Controls } from "@/components/controls";
 import { prefetchVideos, useIdle } from "@/lib/prefetch";
 import { playHover } from "@/lib/sound";
+import { TOTAL, joinVisitor, peekVisitor } from "@/lib/visitor";
 
 import beijing from "@/public/panels/beijing.jpg";
 import vancouver from "@/public/panels/vancouver.jpg";
@@ -147,6 +148,48 @@ export default function Home() {
   const [hoverPanel, setHoverPanel] = useState<Panel | null>(null);
   const shownPanel = hoverPanel ?? activePanel;
 
+  // How many people have been here, live from /api/visitor. Null until it
+  // resolves (the page is prerendered) and if the counter is unreachable, in
+  // which case the phrase just doesn't show a number.
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
+  // Whether this browser is already in that count (see the tick-up below).
+  const [joined, setJoined] = useState<boolean | null>(null);
+  useEffect(() => {
+    let live = true;
+    peekVisitor().then((v) => {
+      if (!live || !v) return;
+      setVisitorCount(v.count);
+      setJoined(v.joined);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+  // Like the panel words: hovering shows the count, clicking (or tapping)
+  // pins it. Inline rather than a panel, so it leaves the side panel alone.
+  const [countPinned, setCountPinned] = useState(false);
+  const [countHovered, setCountHovered] = useState(false);
+  const countShown = countPinned || countHovered;
+
+  // The first reveal counts you: the number shows as it was, then ticks to
+  // the count that includes you. The delay means only someone who actually
+  // looks gets counted; the server's cookie means it happens once per browser.
+  useEffect(() => {
+    if (!countShown || joined !== false || visitorCount === null) return;
+    let live = true;
+    const t = setTimeout(() => {
+      joinVisitor().then((v) => {
+        if (!live || !v) return;
+        setVisitorCount(v.count);
+        setJoined(true);
+      });
+    }, 600);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [countShown, joined, visitorCount]);
+
   const panelToggle = (panel: Panel) => ({
     active: activePanel === panel,
     onClick: () => setActivePanel(activePanel === panel ? null : panel),
@@ -201,7 +244,27 @@ export default function Home() {
             <p>
               I care deeply about people, friends, and{" "}
               <ScrambleInline text="community" {...panelToggle("community")} />.
-              I&apos;m writing a book that brings together millions of people.
+              I&apos;m writing a book that brings together{" "}
+              <ScrambleInline
+                text="millions of people"
+                active={countPinned}
+                onClick={() => setCountPinned(!countPinned)}
+                onHoverStart={() => setCountHovered(true)}
+                onHoverEnd={() => setCountHovered(false)}
+              />
+              {countShown && visitorCount !== null && (
+                <span>
+                  {" "}(
+                  {/* Red once it includes you — the moment it ticks. */}
+                  <span className={joined ? "text-accent" : undefined}>
+                    {visitorCount.toLocaleString()}
+                  </span>
+                  /
+                  {TOTAL.toLocaleString()}
+                  )
+                </span>
+              )}
+              .
             </p>
             <p>
               Catch me{" "}
