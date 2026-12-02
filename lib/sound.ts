@@ -5,9 +5,9 @@
 // than to a keyboard. Nothing here rings or carries a pitch you could hum —
 // these sit under the page the way grain sits under the photographs.
 //
-// Two gestures, one palette. playTick() is a strike, for text resolving
-// under the scramble. playHover() is a single shutter blade, for arriving
-// somewhere — the same length, pitched up out of the tick's way.
+// Two gestures, one sound. playTick() is a strike, for text resolving
+// under the scramble. playHover() is the same strike, for arriving
+// somewhere, so the page speaks with one sound throughout.
 
 let ctx: AudioContext | null = null;
 // Everything connects here; the chain behind it runs to the destination.
@@ -108,6 +108,34 @@ function ensureBus(ac: AudioContext): AudioNode {
   return bus;
 }
 
+// Every sound is scheduled this far past currentTime rather than at it.
+// currentTime is the start of the block the audio thread last rendered, so
+// "now" is already slightly in the past by the time the graph sees the call:
+// the start lands late, the first few ms of the attack ramp are skipped, and
+// the sound begins at full level — a hard click, louder than intended, and
+// only sometimes, depending on where in the block the call fell. A few ms of
+// headroom makes every attack play whole. Too short to hear as lag.
+const SCHEDULE_AHEAD_S = 0.012;
+
+// A GainNode is born at gain 1, and the automation below only pins it to 0
+// *at* the start time. When that time falls between two samples, the source
+// gets one sample out before the gain catches up — one sample of noise at
+// full level, which the lowpass smears into a sharp, identical click on top
+// of an otherwise soft sound. Starting every envelope from 0, on a whole
+// sample, closes that gap.
+function silentGain(ac: AudioContext): GainNode {
+  const g = ac.createGain();
+  g.gain.value = 0;
+  return g;
+}
+
+function startTime(ac: AudioContext): number {
+  return (
+    Math.ceil((ac.currentTime + SCHEDULE_AHEAD_S) * ac.sampleRate) /
+    ac.sampleRate
+  );
+}
+
 function makeNoise(ac: AudioContext, samples: number): AudioBuffer {
   const buf = ac.createBuffer(1, samples, ac.sampleRate);
   const data = buf.getChannelData(0);
@@ -130,24 +158,19 @@ const PHRASE_GAP_S = 0.25;
 // far above it and the run ends before the falloff has gone anywhere.
 const PHRASE_TICKS = 10;
 const PHRASE_FALLOFF = 0.45;
+// When the main thread stalls (an image decoding, a theme swap), several
+// rAF frames' worth of ticks arrive at once and would all be scheduled onto
+// the same instant, stacking into one loud, smeared hit. Any tick closer
+// than this to the last one is dropped instead: the word resolves a little
+// quieter through the stall rather than lurching.
+const MIN_TICK_GAP_S = 0.03;
 
 let tickNoise: AudioBuffer | null = null;
-let step = 0;
-let lastTickTime = -Infinity;
-
-export function playTick() {
-  const ac = ready();
-  if (!ac) return;
-
-  const t = ac.currentTime;
+// The one sound both gestures make. The hover is the tick at full level;
+// the scramble's run eases it off across a word (see PHRASE_FALLOFF).
+function strike(ac: AudioContext, t: number, level: number) {
   const out = ensureBus(ac);
   tickNoise ??= makeNoise(ac, 512);
-
-  if (t - lastTickTime > PHRASE_GAP_S) step = 0;
-  lastTickTime = t;
-
-  const level = 1 - PHRASE_FALLOFF * Math.min(step / PHRASE_TICKS, 1);
-  step++;
 
   // The transient: a breath of noise, damped almost immediately. Eased in
   // rather than started cold — an instant onset is the edge the ear reads
@@ -160,7 +183,7 @@ export function playTick() {
   src.buffer = tickNoise;
   src.playbackRate.value = 0.8 + Math.random() * 0.4;
 
-  const noiseGain = ac.createGain();
+  const noiseGain = silentGain(ac);
   noiseGain.gain.setValueAtTime(0, t);
   noiseGain.gain.linearRampToValueAtTime(0.06 * level, t + 0.006);
   noiseGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
@@ -181,7 +204,7 @@ export function playTick() {
   body.frequency.setValueAtTime(172 + Math.random() * 42, t);
   body.frequency.exponentialRampToValueAtTime(120, t + 0.04);
 
-  const bodyGain = ac.createGain();
+  const bodyGain = silentGain(ac);
   bodyGain.gain.setValueAtTime(0, t);
   bodyGain.gain.linearRampToValueAtTime(0.07 * level, t + 0.008);
   bodyGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.042);
@@ -191,48 +214,46 @@ export function playTick() {
   body.stop(t + 0.05);
 }
 
+let step = 0;
+let lastTickTime = -Infinity;
+
+export function playTick() {
+  const ac = ready();
+  if (!ac) return;
+
+  const t = startTime(ac);
+  if (t - lastTickTime < MIN_TICK_GAP_S) return;
+
+  if (t - lastTickTime > PHRASE_GAP_S) step = 0;
+  lastTickTime = t;
+
+  const level = 1 - PHRASE_FALLOFF * Math.min(step / PHRASE_TICKS, 1);
+  step++;
+
+  strike(ac, t, level);
+}
+
 // Pointers travel across a stack of links; this keeps that to one sound on
 // arrival rather than one per link brushed past.
 const HOVER_DEBOUNCE_S = 0.09;
 
-let hoverNoise: AudioBuffer | null = null;
 let lastHoverTime = -Infinity;
 
 export function playHover() {
   const ac = ready();
   if (!ac || !motionAllowed()) return;
 
-  const t = ac.currentTime;
+  const t = startTime(ac);
   if (t - lastHoverTime < HOVER_DEBOUNCE_S) return;
   lastHoverTime = t;
 
-  const out = ensureBus(ac);
+  strike(ac, t, 1);
+}
 
-  const src = ac.createBufferSource();
-  src.buffer = (hoverNoise ??= makeNoise(ac, Math.floor(ac.sampleRate * 0.05)));
-
-  // A single shutter blade: one dry tick, nothing behind it. What separates
-  // this from the scramble tick is register rather than shape — banded up
-  // out of the way, with none of the low triangle body the tick strikes.
-  const hp = ac.createBiquadFilter();
-  hp.type = "highpass";
-  hp.frequency.value = 240;
-
-  const lp = ac.createBiquadFilter();
-  lp.type = "lowpass";
-  lp.frequency.value = 1100;
-  lp.Q.value = 0.5;
-
-  const gain = ac.createGain();
-  // Attack is linear on purpose. An exponential ramp off a near-zero floor
-  // stays inaudible for most of its length and then lunges for the target,
-  // which would sharpen this into a click. Decay stays exponential, which is
-  // the curve things actually fade on.
-  gain.gain.setValueAtTime(0, t);
-  gain.gain.linearRampToValueAtTime(0.16, t + 0.004);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
-
-  src.connect(hp).connect(lp).connect(gain).connect(out);
-  src.start(t);
-  src.stop(t + 0.05);
+// Focus handler for hover-sound controls. A mouse click focuses a button in
+// Chrome, which would play the hover sound a second time on top of the one
+// mouseenter already played; only keyboard focus (focus-visible) is a real
+// arrival.
+export function playHoverOnFocus(e: { currentTarget: Element }) {
+  if (e.currentTarget.matches(":focus-visible")) playHover();
 }

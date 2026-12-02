@@ -2,7 +2,13 @@
 
 import { useSyncExternalStore } from "react";
 
-import { isMuted, playHover, setMuted, subscribeMuted } from "@/lib/sound";
+import {
+  isMuted,
+  playHover,
+  playHoverOnFocus,
+  setMuted,
+  subscribeMuted,
+} from "@/lib/sound";
 
 export function SoundToggle() {
   // localStorage cannot be read while rendering on the server, so the server
@@ -17,7 +23,7 @@ export function SoundToggle() {
       type="button"
       onClick={() => setMuted(!muted)}
       onMouseEnter={playHover}
-      onFocus={playHover}
+      onFocus={playHoverOnFocus}
       aria-pressed={muted}
       aria-label={muted ? "Unmute interface sounds" : "Mute interface sounds"}
       className="text-muted hover:text-accent-hover transition-colors duration-150 flex items-center"

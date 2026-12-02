@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-import { playHover } from "@/lib/sound";
+import { playHover, playHoverOnFocus } from "@/lib/sound";
 import { toggleTheme, watchSystemTheme } from "@/lib/theme";
 
 export function ThemeToggle() {
@@ -15,7 +15,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       onMouseEnter={playHover}
-      onFocus={playHover}
+      onFocus={playHoverOnFocus}
       className="text-muted hover:text-accent-hover transition-colors duration-150 flex items-center"
       aria-label="Toggle theme"
     >

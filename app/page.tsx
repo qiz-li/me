@@ -11,7 +11,7 @@ import {
 import { Controls } from "@/components/controls";
 import { Photo } from "@/components/photo";
 import { prefetchVideos, useIdle } from "@/lib/prefetch";
-import { playHover } from "@/lib/sound";
+import { playHover, playHoverOnFocus } from "@/lib/sound";
 import { TOTAL, joinVisitor, peekVisitor } from "@/lib/visitor";
 
 import beijing from "@/public/panels/beijing.jpg";
@@ -297,7 +297,7 @@ export default function Home() {
                         ? {}
                         : { target: "_blank", rel: "noopener noreferrer" })}
                       onMouseEnter={playHover}
-                      onFocus={playHover}
+                      onFocus={playHoverOnFocus}
                       className="group relative no-underline hover:text-accent-hover transition-colors"
                     >
                       {label}
