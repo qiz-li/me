@@ -7,6 +7,13 @@ customHeaders:
     headers:
       - key: Cache-Control
         value: public, max-age=31536000, immutable
+  # Next's build output: every file name carries a content hash, so a changed
+  # file is a new URL. Without this the host tells browsers to revalidate
+  # each script and font on every visit.
+  - pattern: "/_next/static/**"
+    headers:
+      - key: Cache-Control
+        value: public, max-age=31536000, immutable
   # Pre-rendered photos (scripts/optimize-images.mjs); the content hash is in
   # the file name, so a changed photo gets a new URL.
   - pattern: "/_img/**"
