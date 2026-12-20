@@ -19,7 +19,6 @@ import vancouver from "@/public/panels/vancouver.jpg";
 import waterloo from "@/public/panels/waterloo-ion.jpg";
 import community from "@/public/panels/community.jpg";
 import ccs from "@/public/panels/ccs.jpg";
-import travelling from "@/public/panels/travelling.jpg";
 import iot from "@/public/panels/iot.jpg";
 import iotDoorPoster from "@/public/panels/iot-door.jpg";
 
@@ -54,10 +53,6 @@ const panels = {
     image: ccs,
     alt: "Standing in front of the College for Creative Studies sign and building in Detroit",
   },
-  travelling: {
-    image: travelling,
-    alt: "Me driving a van on a trip",
-  },
 } as const;
 
 type Panel = keyof typeof panels | "contact";
@@ -70,10 +65,11 @@ type PanelContent = (typeof panels)[keyof typeof panels];
 // feed its own height back into the grid row it is trying to measure against.
 // Stacked below the text there is no column to match, so it just picks a
 // height. h-full is load-bearing: with only top/bottom pinned, a replaced
-// element keeps its intrinsic height instead of stretching.
+// element keeps its intrinsic height instead of stretching. The cap keeps a
+// long intro from blowing a portrait up past the landscape panels' size.
 const LANDSCAPE_PANEL = "w-[280px] h-auto rounded-[2px]";
 const PORTRAIT_PANEL =
-  "h-[300px] w-auto rounded-[2px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-full";
+  "h-[300px] w-auto rounded-[2px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:max-h-[300px]";
 
 function PanelMedia({ panel }: { panel: PanelContent }) {
   if ("video" in panel)
@@ -222,21 +218,31 @@ export default function Home() {
           <div className="flex flex-col gap-4">
             <p>
               I am a <span className="accent-serif">software engineer</span>{" "}
-              building thoughtful design-led experiences. I
-              grew up in <ScrambleInline text="Beijing" {...panelToggle("beijing")} />
+              just out here trying to live my best life. I grew up in{" "}
+              <ScrambleInline text="Beijing" {...panelToggle("beijing")} />
               , now living in{" "}
-              <ScrambleInline text="Vancouver" {...panelToggle("vancouver")} />{", "}
-              and currently study in{" "}
-              <ScrambleInline text="Waterloo" {...panelToggle("waterloo")} />.
+              <ScrambleInline text="Vancouver" {...panelToggle("vancouver")} />
+              , and currently wherever B2B SaaS takes me.
             </p>
             <p>
-              I&apos;ve been programming since age 12, with my interest stemming
-              from{" "}
-              <ScrambleInline text="IoT" {...panelToggle("iot")} /> and{" "}
-              <ScrambleInline text="smart homes" {...panelToggle("smartHomes")} />,
-              to now focusing on diffusion, robotics, and emerging interfaces.
-              I also previously studied UX design and 3D modelling at CalArts and {" "}
-              <ScrambleInline text="CCS" {...panelToggle("ccs")} />.
+              When I was 12, I wanted to turn on the lights in my room from my
+              phone. Eventually, I figured out how to turn on not only the{" "}
+              <ScrambleInline text="lights" {...panelToggle("iot")} /> but also
+              my{" "}
+              <ScrambleInline text="door" {...panelToggle("smartHomes")} />.
+            </p>
+            <p>Turns out this was called programming.</p>
+            <p>
+              I now study software engineering at{" "}
+              <ScrambleInline text="Waterloo" {...panelToggle("waterloo")} />,
+              initially in search of money and prestige, but more recently just
+              in search of a bunker before AGI. I also have deep interests in
+              design, and previously spent a summer at the{" "}
+              <ScrambleInline
+                text="College for Creative Studies"
+                {...panelToggle("ccs")}
+              />
+              .
             </p>
             <p>
               I care deeply about people, friends, and{" "}
@@ -261,16 +267,6 @@ export default function Home() {
                   )
                 </span>
               )}
-              .
-            </p>
-            <p>
-              Catch me{" "}
-              <ScrambleInline text="travelling" {...panelToggle("travelling")} />
-              , as I believe{" "}
-              <span className="accent-serif">
-                you cannot change the world without first knowing what&apos;s on
-                it
-              </span>
               .
             </p>
             <p>

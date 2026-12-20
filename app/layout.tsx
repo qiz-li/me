@@ -40,10 +40,10 @@ export const metadata: Metadata = {
     template: "%s — the Nathan li",
   },
   description:
-    "Software engineer building thoughtful design-led experiences. From Beijing, living in Vancouver, studying in Waterloo.",
+    "Software engineer trying to live his best life.",
   openGraph: {
     title: "the Nathan li",
-    description: "Thoughtful design-led experiences.",
+    description: "Man, myth, legend.",
     url: "https://thenathan.li",
     siteName: "the Nathan li",
     locale: "en_US",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "the Nathan li",
-    description: "Thoughtful design-led experiences.",
+    description: "Man, myth, legend.",
     creator: "@nli24_",
     images: [ogImage],
   },

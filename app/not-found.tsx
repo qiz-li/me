@@ -23,7 +23,7 @@ export default function NotFound() {
               aria-hidden
             />
             <h1 className="text-2xl tracking-tight">
-              <span className="font-light">404</span> Not found
+              <span className="font-light">404</span> Oopsy daisy
             </h1>
           </div>
           <div className="lg:hidden">
@@ -36,8 +36,8 @@ export default function NotFound() {
       </div>
       <div className="flex flex-col gap-4 max-w-[440px]">
         <p>
-          There&apos;s nothing here. Take me{" "}
-          <ScrambleInlineLink text="home" href="/" plain />.
+          Nothing here. Take me{" "}
+          <ScrambleInlineLink text="home" href="/" plain />, country road.
         </p>
       </div>
     </div>

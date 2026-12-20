@@ -9,7 +9,6 @@ import { prefetchVideos, useIdle } from "@/lib/prefetch";
 import { ScrambleButton, ScrambleInline, ScrambleInlineLink } from "@/components/scramble-link";
 import aruba from "@/public/experience/aruba.jpg";
 import bdo from "@/public/experience/bdo.jpg";
-import cook from "@/public/experience/cook.jpg";
 import coopAward from "@/public/experience/coop-award.webp";
 import k15 from "@/public/experience/k-15.jpg";
 import ridge from "@/public/experience/ridge.png";
@@ -98,7 +97,7 @@ const experiences: Experience[] = [
     url: "https://news.ycombinator.com/item?id=6655271",
     role: "Software Engineering",
     roleUrl: "https://se-webring.xyz",
-    date: "2024",
+    date: "Sep 2024 –",
     image: waterloo,
     caption: "Believe it or leave it",
     description: [
@@ -106,16 +105,16 @@ const experiences: Experience[] = [
         "I study software engineering with a specialization in artificial intelligence.",
       ],
       [
-        "In my free time, I help run ",
+        "I help run ",
         { text: "events", image: seEvents },
-        " with the SE Society. I also help organize the ",
+        " with the SE Society and help organize the ",
         { text: "Softballers", image: softballers },
-        " (F25 League Champions) soccer team.",
+        " (F25, S26 League Champions) soccer team.",
       ],
       [
         "A proud resident and fellow of ",
         { text: "K-15", image: k15 },
-        ", I'm grateful to have met a lot of friends and to be inspired by the very smart and ambitious people here at Waterloo.",
+        ", I'm grateful to have met a lot of friends and to be constantly inspired by the people around me.",
       ],
     ],
   },
@@ -127,7 +126,7 @@ const experiences: Experience[] = [
     image: shopify,
     caption: "Rank 1 ping pong",
     description: [
-      ["I worked on the talent team, developing algorithms and systems for performance evaluation and recruiting."],
+      ["My recruiters liked me so much that they kept me on the talent team. I had a chance to develop algorithms and systems for performance evaluation and recruiting."],
       [{ text: "Allie Speers", href: "https://x.com/alspee" }, " bought me a ", { text: "wallet", image: ridge }, " for my high performance."],
       ["I also served as the Head of the \"Corner Pod\" intern division and helped organize an offsite in ", { text: "Aruba", image: aruba }, "."],
     ],
@@ -142,15 +141,11 @@ const experiences: Experience[] = [
     description: [
       ["I helped build the quota transfer system for ", { text: "egg farmers in Ontario", href: "https://www.getcracking.ca" }, " that accounted for about 40% of egg production in Canada."],
       [
-        "I also worked on developing an evaluation benchmark for measuring the productivity impact of agentic tools through telemetry, winning the 2025 University of Waterloo ",
+        "Out of interest, I also worked on developing a benchmark for the billing impact of agentic tools in tech consulting, winning the 2025 University of Waterloo ",
         { text: "Co-op Problem Award", image: coopAward },
-        ".",
+        " and a firm handshake from President Goel.",
       ],
-      [
-        "Lived in a beautiful apartment and learned to ",
-        { text: "cook", image: cook },
-        ".",
-      ],
+      ["Shoutout Lakeshore West."],
     ],
   },
   {
@@ -165,16 +160,16 @@ const experiences: Experience[] = [
       [
         "Incubated by ",
         { text: "Velocity", image: velocity },
-        ", and invited to ",
+        ", and was invited to ",
         { text: "present", image: twente },
-        " our research at the University of Twente in the Netherlands, which helped form a ",
+        " our research in the Netherlands, which helped form a ",
         {
           text: "transatlantic trade corridor",
           href: "https://www.velocityincubator.com/news/velocity-and-novel-t-forge-transatlantic-trade-corridor-for-founders",
         },
-        " between Velocity and Novel-T.",
+        ".",
       ],
-      ["Shut down and partnered with Neuron (now Lime)."],
+      ["Realized that municipalities and insurance companies couldn't see into our long-term billion-dollar vision, so shut down to prevent aura loss."],
       [{ text: "utdmobility.com", href: "https://utdmobility.com" }],
     ],
   },
