@@ -86,7 +86,7 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||t==="light"?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})()`,
           }}
         />
-        {/* Navigation-timing beacon → /api/rum → CloudWatch. Fires once after
+        {/* Navigation-timing beacon → /api/rum (lambda/api) → CloudWatch. Fires once after
             load (setTimeout so loadEventEnd is populated); sendBeacon survives
             the user navigating away. Inert until the load event, so it costs
             nothing before first paint. Loads over 3s also attach the five

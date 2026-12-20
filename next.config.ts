@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The whole site is one prerendered page, so ship it as plain files (out/)
+  // and let the CDN serve them. Run as a server app, a CDN miss on the page
+  // woke a server that took 1–2s to start; a miss on a static file costs
+  // ~0.15s. The few things that do need a server live in lambda/api.
+  output: "export",
   // The one Tailwind stylesheet is a second hop on the critical path: the
   // browser can't discover it until the HTML is parsed, so it blocks first
   // paint for ~140ms on a cold cache. It's small and atomic, so ship it in a
@@ -23,22 +28,6 @@ const nextConfig: NextConfig = {
     // photos at 420–440, at 1x to 3x. Keep the two lists in step.
     imageSizes: [256, 384],
     deviceSizes: [640, 828, 1080, 1320],
-  },
-  async headers() {
-    return [
-      {
-        // Without this the host serves /public files with max-age=5, so the
-        // CDN re-fetches the videos from origin for nearly every viewer.
-        // Immutable is a promise: replacing a clip means renaming the file.
-        source: "/:path(.*\\.mp4|_img/.*)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-    ];
   },
 };
 
