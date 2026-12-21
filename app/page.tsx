@@ -52,7 +52,7 @@ const panels = {
   },
   ccs: {
     image: ccs,
-    alt: "Standing in front of the College for Creative Studies sign and building in Detroit",
+    alt: "Yellow chairs around a table by a window at the College for Creative Studies in Detroit",
   },
 } as const;
 
@@ -231,8 +231,8 @@ export default function Home() {
               <ScrambleInline text="lights" {...panelToggle("iot")} /> but also
               my{" "}
               <ScrambleInline text="door" {...panelToggle("smartHomes")} />.
+              Turns out this was called programming.
             </p>
-            <p>Turns out this was called programming.</p>
             <p>
               I now study software engineering at{" "}
               <ScrambleInline text="Waterloo" {...panelToggle("waterloo")} />,
