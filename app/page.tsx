@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ExperienceList } from "@/components/experience-list";
+import { Signature } from "@/components/signature";
 import { PanelVideo } from "@/components/panel-video";
 import {
   ScrambleButton,
@@ -310,6 +311,15 @@ export default function Home() {
       </section>
 
       <ExperienceList />
+      {/* Signed and dated, in the caption grey. The negative margins pull it
+          in from the 64px section rhythm: a little closer to the last entry,
+          and one page-margin (24px) off the end of the page instead of
+          main's full bottom padding. The year's 3px lift puts its baseline
+          on the signature's, which sits above the bottom of its own box. */}
+      <footer className="-mt-4 -mb-10 flex items-end gap-3">
+        <Signature />
+        <span className="mb-[3px] text-[13px] leading-none text-muted">© 2027</span>
+      </footer>
       <PrefetchPanelMedia />
     </div>
   );
