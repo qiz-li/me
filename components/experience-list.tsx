@@ -70,6 +70,15 @@ function WebringMark() {
 // alongside it instead, and trimmed from the text segment that follows.
 const TRAILING_PUNCT = /^[.,;:!?]+/;
 
+// The header row is one line: name and role on the left, date on the right.
+// It is min(viewport - 48px of page padding, 440px) wide, so it only has its
+// designed 440px from 488px up. Below that — phones — the longest names wrap
+// onto a second line, so the row tightens instead: a short name where one is
+// given, and a range inside one year drops the repeated year
+// ("Sep 2026 – Dec 2026" → "Sep – Dec 2026").
+const compactDate = (date: string) =>
+  date.replace(/^(\S+) (\d{4}) – (\S+) \2$/, "$1 – $3 $2");
+
 // Hover only previews a description in the two-column layout, where the
 // description sits beside the photo and the photo column sets the row's
 // height — opening one moves nothing. Stacked, a description is in flow
@@ -83,6 +92,9 @@ const previewsOnHover = () => window.matchMedia(SIDE_BY_SIDE).matches;
 
 type Experience = {
   company: string;
+  // What the header shows instead of `company` on a phone, where the full
+  // name and the date don't fit on one line.
+  companyShort?: string;
   url: string;
   role: string;
   roleUrl?: string;
@@ -95,6 +107,7 @@ type Experience = {
 const experiences: Experience[] = [
   {
     company: "University of Waterloo",
+    companyShort: "Waterloo",
     url: "https://news.ycombinator.com/item?id=6655271",
     role: "Software Engineering",
     roleUrl: "https://se-webring.xyz",
@@ -121,6 +134,7 @@ const experiences: Experience[] = [
   },
   {
     company: "Technical University of Denmark",
+    companyShort: "DTU",
     url: "https://www.dtu.dk",
     role: "Exchange",
     date: "Sep 2026 – Dec 2026",
@@ -298,9 +312,18 @@ export function ExperienceList() {
       {experiences.map((exp, i) => (
         <article key={exp.company} className="grid lg:grid-cols-[440px_280px] max-w-[440px] lg:max-w-none gap-x-10 gap-y-2">
           <div className="flex flex-col gap-2">
-            <div className="flex items-baseline justify-between">
+            <div className="flex items-baseline justify-between gap-x-3">
               <div>
-                <a href={exp.url} target="_blank" rel="noopener noreferrer" className="no-underline hover:text-accent-hover transition-colors">{exp.company}</a>
+                <a href={exp.url} target="_blank" rel="noopener noreferrer" className="no-underline hover:text-accent-hover transition-colors">
+                  {exp.companyShort ? (
+                    <>
+                      <span className="min-[488px]:hidden">{exp.companyShort}</span>
+                      <span className="hidden min-[488px]:inline">{exp.company}</span>
+                    </>
+                  ) : (
+                    exp.company
+                  )}
+                </a>
                 <span className="text-muted">
                   {", "}
                   {exp.roleUrl ? (
@@ -320,7 +343,12 @@ export function ExperienceList() {
                   )}
                 </span>
               </div>
-              <span className="text-[13px] text-muted">{exp.date}</span>
+              {/* Never the date that wraps: if a row still runs out of room,
+                  the name gives way. */}
+              <span className="shrink-0 whitespace-nowrap text-[13px] text-muted">
+                <span className="min-[488px]:hidden">{compactDate(exp.date)}</span>
+                <span className="hidden min-[488px]:inline">{exp.date}</span>
+              </span>
             </div>
             <ExperienceMedia
               media={
