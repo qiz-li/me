@@ -19,6 +19,7 @@ import unitedMobility from "@/public/experience/united-mobility.jpg";
 import seEventsPoster from "@/public/experience/se-events.jpg";
 import velocity from "@/public/experience/velocity.jpg";
 import waterloo from "@/public/experience/waterloo-campus.jpg";
+import copenhagen from "@/public/experience/copenhagen.jpg";
 
 const seEvents: VideoMedia = {
   video: "/experience/se-events.mp4",
@@ -119,6 +120,26 @@ const experiences: Experience[] = [
     ],
   },
   {
+    company: "Technical University of Denmark",
+    url: "https://www.dtu.dk",
+    role: "Exchange",
+    date: "Sep 2026 – Dec 2026",
+    image: copenhagen,
+    caption: "Loonboo",
+    description: [
+      ["Spent a term on exchange at DTU, just north of Copenhagen."],
+      [
+        "Practiced heavy hygge and learned how to pronounce Lyngby after 3 months. Had a chance to travel across Europe and to do some research with the ",
+        {
+          text: "REINS",
+          href: "https://orbit.dtu.dk/en/projects/reins-runtime-reconfigurable-embedded-intelligence-for-resource-c/",
+        },
+        " group.",
+      ],
+      ["Shoutout my Hungarian Einstein."],
+    ],
+  },
+  {
     company: "Shopify",
     url: "https://shopify.com",
     role: "Engineering Intern",
@@ -126,7 +147,7 @@ const experiences: Experience[] = [
     image: shopify,
     caption: "Rank 1 ping pong",
     description: [
-      ["My recruiters liked me so much that they kept me on the talent team. I had a chance to develop algorithms and systems for performance evaluation and recruiting."],
+      ["My recruiters liked me so much that they kept me on the talent team. I developed algorithms and systems for performance evaluation and recruiting."],
       [{ text: "Allie Speers", href: "https://x.com/alspee" }, " bought me a ", { text: "wallet", image: ridge }, " for my high performance."],
       ["I also served as the Head of the \"Corner Pod\" intern division and helped organize an offsite in ", { text: "Aruba", image: aruba }, "."],
     ],
