@@ -216,59 +216,80 @@ export default function Home() {
           </div>
         </div>
         <div className="grid lg:grid-cols-[440px_280px] gap-x-10 items-start max-w-[440px] lg:max-w-none">
+          {/* The hover words are atomic inline-blocks, so a "," or "." after
+              one is free to wrap onto a line of its own. Each is kept with
+              its word in a nowrap span (the experience descriptions do the
+              same from data). */}
           <div className="flex flex-col gap-4">
             <p>
               I am a <span className="accent-serif">software engineer</span>{" "}
               just out here trying to live my best life. I grew up in{" "}
-              <ScrambleInline text="Beijing" {...panelToggle("beijing")} />
-              , now living in{" "}
-              <ScrambleInline text="Vancouver" {...panelToggle("vancouver")} />
-              , and currently wherever B2B SaaS takes me.
+              <span className="whitespace-nowrap">
+                <ScrambleInline text="Beijing" {...panelToggle("beijing")} />,
+              </span>{" "}
+              now living in{" "}
+              <span className="whitespace-nowrap">
+                <ScrambleInline text="Vancouver" {...panelToggle("vancouver")} />,
+              </span>{" "}
+              and currently wherever B2B SaaS takes me.
             </p>
             <p>
               When I was 12, I wanted to turn on the lights in my room from my
               phone. Eventually, I figured out how to turn on not only the{" "}
               <ScrambleInline text="lights" {...panelToggle("iot")} /> but also
               my{" "}
-              <ScrambleInline text="door" {...panelToggle("smartHomes")} />.
+              <span className="whitespace-nowrap">
+                <ScrambleInline text="door" {...panelToggle("smartHomes")} />.
+              </span>{" "}
               Turns out this was called programming.
             </p>
             <p>
               I now study software engineering at{" "}
-              <ScrambleInline text="Waterloo" {...panelToggle("waterloo")} />,
+              <span className="whitespace-nowrap">
+                <ScrambleInline text="Waterloo" {...panelToggle("waterloo")} />,
+              </span>{" "}
               initially in search of money and prestige, but more recently just
               in search of a bunker before AGI. I also have deep interests in
               design, and previously spent a summer at the{" "}
-              <ScrambleInline
-                text="College for Creative Studies"
-                {...panelToggle("ccs")}
-              />
-              .
+              <span className="whitespace-nowrap">
+                <ScrambleInline
+                  text="College for Creative Studies"
+                  {...panelToggle("ccs")}
+                />
+                .
+              </span>
             </p>
             <p>
               I care deeply about people, friends, and{" "}
-              <ScrambleInline text="community" {...panelToggle("community")} />.
+              <span className="whitespace-nowrap">
+                <ScrambleInline text="community" {...panelToggle("community")} />.
+              </span>{" "}
               I&apos;m writing a book that brings together{" "}
-              <ScrambleInline
-                text="millions of people"
-                active={countPinned}
-                onClick={() => setCountPinned(!countPinned)}
-                onHoverStart={() => setCountHovered(true)}
-                onHoverEnd={() => setCountHovered(false)}
-              />
+              <span className="whitespace-nowrap">
+                <ScrambleInline
+                  text="millions of people"
+                  active={countPinned}
+                  onClick={() => setCountPinned(!countPinned)}
+                  onHoverStart={() => setCountHovered(true)}
+                  onHoverEnd={() => setCountHovered(false)}
+                />
+                {!(countShown && visitorCount !== null) && "."}
+              </span>
               {countShown && visitorCount !== null && (
-                <span>
-                  {" "}(
-                  {/* Red once it includes you — the moment it ticks. */}
-                  <span className={joined ? "text-accent" : undefined}>
-                    {visitorCount.toLocaleString()}
+                <>
+                  {" "}
+                  <span className="whitespace-nowrap">
+                    (
+                    {/* Red once it includes you — the moment it ticks. */}
+                    <span className={joined ? "text-accent" : undefined}>
+                      {visitorCount.toLocaleString()}
+                    </span>
+                    /
+                    {TOTAL.toLocaleString()}
+                    ).
                   </span>
-                  /
-                  {TOTAL.toLocaleString()}
-                  )
-                </span>
+                </>
               )}
-              .
             </p>
             <p>
               <ScrambleButton
