@@ -197,7 +197,7 @@ export default function Home() {
     // blocks — WebKit fills whole sections — but skip flex containers.
     // max-w bounds any remaining painting to the text column; the side
     // panel escapes it via absolute positioning.
-    <div className="flex flex-col gap-16">
+    <div className="flex flex-col gap-12">
       <section className="flex flex-col gap-6">
         <div className="grid lg:grid-cols-[440px_280px] gap-x-10 items-start max-w-[440px] lg:max-w-none">
           <div className="flex items-start justify-between">
@@ -312,7 +312,7 @@ export default function Home() {
 
       <ExperienceList />
       {/* Signed and dated, in the caption grey. The negative margins pull it
-          in from the 64px section rhythm: a little closer to the last entry,
+          in from the 48px section rhythm: a little closer to the last entry,
           and one page-margin (24px) off the end of the page instead of
           main's full bottom padding. The year's 3px lift puts its baseline
           on the signature's, which sits above the bottom of its own box. */}

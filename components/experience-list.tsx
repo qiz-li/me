@@ -294,7 +294,7 @@ export function ExperienceList() {
 
 
   return (
-    <div className="flex flex-col gap-16">
+    <div className="flex flex-col gap-12">
       {experiences.map((exp, i) => (
         <article key={exp.company} className="grid lg:grid-cols-[440px_280px] max-w-[440px] lg:max-w-none gap-x-10 gap-y-2">
           <div className="flex flex-col gap-2">
