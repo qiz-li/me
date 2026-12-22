@@ -4,6 +4,7 @@ import type { StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
 import { Photo } from "@/components/photo";
 
+import { ExchangeStrip } from "@/components/exchange-strip";
 import { PanelVideo, type VideoMedia } from "@/components/panel-video";
 import { prefetchVideos, useIdle } from "@/lib/prefetch";
 import { ScrambleButton, ScrambleInline, ScrambleInlineLink } from "@/components/scramble-link";
@@ -102,6 +103,8 @@ type Experience = {
   image: StaticImageData;
   caption: string;
   description: DescriptionSegment[][];
+  // Anything that follows the paragraphs: the exchange entry's dot calendar.
+  after?: React.ReactNode;
 };
 
 const experiences: Experience[] = [
@@ -152,6 +155,7 @@ const experiences: Experience[] = [
       ],
       ["Shoutout my Hungarian Einstein."],
     ],
+    after: <ExchangeStrip />,
   },
   {
     company: "Shopify",
@@ -426,6 +430,7 @@ export function ExperienceList() {
                   })}
                 </p>
               ))}
+              {exp.after}
             </div>
           )}
         </article>
