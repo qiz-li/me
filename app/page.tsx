@@ -223,7 +223,7 @@ export default function Home() {
           <div className="flex flex-col gap-4">
             <p>
               I am a <span className="accent-serif">software engineer</span>{" "}
-              just out here trying to live my best life. I grew up in{" "}
+              out here trying to live my best life. I grew up in{" "}
               <span className="whitespace-nowrap">
                 <ScrambleInline text="Beijing" {...panelToggle("beijing")} />,
               </span>{" "}
@@ -234,14 +234,16 @@ export default function Home() {
               and currently wherever B2B SaaS takes me.
             </p>
             <p>
-              When I was 12, I wanted to turn on the lights in my room from my
-              phone. Eventually, I figured out how to turn on not only the{" "}
-              <ScrambleInline text="lights" {...panelToggle("iot")} /> but also
-              my{" "}
+              When I was 12, I wanted to turn on the bedroom lights from my
+              phone. Eventually, I turned on the{" "}
               <span className="whitespace-nowrap">
-                <ScrambleInline text="door" {...panelToggle("smartHomes")} />.
+                <ScrambleInline text="lights" {...panelToggle("iot")} />,
               </span>{" "}
-              Turns out this was called programming.
+              then the{" "}
+              <span className="whitespace-nowrap">
+                <ScrambleInline text="door" {...panelToggle("smartHomes")} />,
+              </span>{" "}
+              and they told me this was called programming.
             </p>
             <p>
               I now study software engineering at{" "}
@@ -260,7 +262,7 @@ export default function Home() {
               </span>
             </p>
             <p>
-              I care deeply about people, friends, and{" "}
+              I care a lot about people, friends, and{" "}
               <span className="whitespace-nowrap">
                 <ScrambleInline text="community" {...panelToggle("community")} />.
               </span>{" "}

@@ -126,9 +126,9 @@ const experiences: Experience[] = [
         " (F25, S26 League Champions) soccer team.",
       ],
       [
-        "A proud resident and fellow of ",
+        "I'm grateful to have met a lot of friends and to be constantly inspired by the people around me, especially as a proud resident and fellow of ",
         { text: "K-15", image: k15 },
-        ", I'm grateful to have met a lot of friends and to be constantly inspired by the people around me.",
+        ".",
       ],
     ],
   },
@@ -141,7 +141,7 @@ const experiences: Experience[] = [
     image: copenhagen,
     caption: "Loonboo",
     description: [
-      ["Spent a term on exchange at DTU, just north of Copenhagen."],
+      ["Spent a semester on exchange in the Copenhagen suburbs."],
       [
         "Practiced heavy hygge and learned how to pronounce Lyngby after 3 months. Had a chance to travel across Europe and to do some research with the ",
         {
@@ -161,7 +161,7 @@ const experiences: Experience[] = [
     image: shopify,
     caption: "Rank 1 ping pong",
     description: [
-      ["My recruiters liked me so much that they kept me on the talent team. I developed algorithms and systems for performance evaluation and recruiting."],
+      ["My recruiters liked me so much that they kept me on the talent team, where I built algorithms for performance reviews and recruiting."],
       [{ text: "Allie Speers", href: "https://x.com/alspee" }, " bought me a ", { text: "wallet", image: ridge }, " for my high performance."],
       ["I also served as the Head of the \"Corner Pod\" intern division and helped organize an offsite in ", { text: "Aruba", image: aruba }, "."],
     ],
@@ -176,7 +176,7 @@ const experiences: Experience[] = [
     description: [
       ["I helped build the quota transfer system for ", { text: "egg farmers in Ontario", href: "https://www.getcracking.ca" }, " that accounted for about 40% of egg production in Canada."],
       [
-        "Out of interest, I also worked on developing a benchmark for the billing impact of agentic tools in tech consulting, winning the 2025 University of Waterloo ",
+        "Out of interest, I built a benchmark measuring how AI agents change how consulting firms bill. It won the 2025 University of Waterloo ",
         { text: "Co-op Problem Award", image: coopAward },
         " and a firm handshake from President Goel.",
       ],
@@ -195,7 +195,7 @@ const experiences: Experience[] = [
       [
         "Incubated by ",
         { text: "Velocity", image: velocity },
-        ", and was invited to ",
+        " and invited to ",
         { text: "present", image: twente },
         " our research in the Netherlands, which helped form a ",
         {
