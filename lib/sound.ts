@@ -267,7 +267,11 @@ export function playHoverOnFocus(e: { currentTarget: Element }) {
 // click-clack. It skips the bus's lowpass, which would dull the snap, and
 // goes straight to the master at a level that sits with the other sounds.
 const SHUTTER_URL = "/sounds/shutter.mp3";
-const SHUTTER_LEVEL = 0.2;
+// Matched to the hover strike by K-weighted (BS.1770) energy, rendered
+// offline: both land at the same loudness, so the shutter reads as this
+// link's version of the hover sound rather than a louder one. Its peaks sit
+// ~2dB under the strike's because the energy is split across two hits.
+const SHUTTER_LEVEL = 0.067;
 
 let shutterBytes: Promise<ArrayBuffer | null> | null = null;
 let shutterBuffer: Promise<AudioBuffer | null> | null = null;
