@@ -234,7 +234,7 @@ export default function Home() {
               and currently wherever B2B SaaS takes me.
             </p>
             <p>
-              When I was 12, I wanted to turn on the bedroom lights from my
+              When I was 12, I wanted to turn on my bedroom lights from my
               phone. Eventually, I turned on the{" "}
               <span className="whitespace-nowrap">
                 <ScrambleInline text="lights" {...panelToggle("iot")} />,
