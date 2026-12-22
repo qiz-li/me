@@ -12,6 +12,8 @@
 let ctx: AudioContext | null = null;
 // Everything connects here; the chain behind it runs to the destination.
 let bus: AudioNode | null = null;
+// The master gain behind the bus, for the one sound that skips the lowpass.
+let master: GainNode | null = null;
 
 function ensureContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
@@ -93,7 +95,7 @@ function ensureBus(ac: AudioContext): AudioNode {
   if (!bus) {
     // One shared lowpass, kept below where a click lives, is what kills the
     // brittle top end; the master gain caps a dense run of overlapping sounds.
-    const master = ac.createGain();
+    master = ac.createGain();
     master.gain.value = 0.75;
     master.connect(ac.destination);
 
@@ -256,4 +258,60 @@ export function playHover() {
 // arrival.
 export function playHoverOnFocus(e: { currentTarget: Element }) {
   if (e.currentTarget.matches(":focus-visible")) playHover();
+}
+
+// A camera shutter, for the photography link: the one place a sound is
+// literal, and so the one recording — every synthesized attempt read as a
+// tap or a blip, not a camera. The file is a CC0 shutter (OpenGameArt
+// "Camera", from archive.org/details/CameraShutterSound) trimmed to just the
+// click-clack. It skips the bus's lowpass, which would dull the snap, and
+// goes straight to the master at a level that sits with the other sounds.
+const SHUTTER_URL = "/sounds/shutter.mp3";
+const SHUTTER_LEVEL = 0.2;
+
+let shutterBytes: Promise<ArrayBuffer | null> | null = null;
+let shutterBuffer: Promise<AudioBuffer | null> | null = null;
+
+// Fetched ahead of the first hover (the link calls this on mount), so the
+// first hover isn't the one spent waiting on the network.
+export function preloadShutter() {
+  if (typeof window === "undefined") return;
+  shutterBytes ??= fetch(SHUTTER_URL)
+    .then((r) => (r.ok ? r.arrayBuffer() : null))
+    .catch(() => null);
+}
+
+function shutter(ac: AudioContext): Promise<AudioBuffer | null> {
+  preloadShutter();
+  shutterBuffer ??= shutterBytes!.then((bytes) =>
+    // decodeAudioData detaches the buffer it's given, so hand it a copy.
+    bytes ? ac.decodeAudioData(bytes.slice(0)).catch(() => null) : null,
+  );
+  return shutterBuffer;
+}
+
+// Shares playHover's debounce, so brushing from this icon onto its
+// neighbours still makes one sound, not two.
+export function playShutter() {
+  const ac = ready();
+  if (!ac || !motionAllowed()) return;
+
+  const t = startTime(ac);
+  if (t - lastHoverTime < HOVER_DEBOUNCE_S) return;
+  lastHoverTime = t;
+
+  void shutter(ac).then((buf) => {
+    ensureBus(ac);
+    if (!buf || !master) return;
+    const src = ac.createBufferSource();
+    src.buffer = buf;
+    const g = ac.createGain();
+    g.gain.value = SHUTTER_LEVEL;
+    src.connect(g).connect(master);
+    src.start(Math.max(t, ac.currentTime));
+  });
+}
+
+export function playShutterOnFocus(e: { currentTarget: Element }) {
+  if (e.currentTarget.matches(":focus-visible")) playShutter();
 }
